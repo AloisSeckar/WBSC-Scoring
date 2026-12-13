@@ -14,7 +14,6 @@ const suite = actions ? 'actions' : screenshots ? 'screenshots' : 'validations'
 
 // tests of input-validation functions
 // currently require Nuxt env due to reliance on Nuxt composables
-// TODO should be strictly split between validation logic and Nuxt processing
 if (validations) {
   projects.push(await defineVitestProject({
     extends: true,

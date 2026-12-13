@@ -1,5 +1,5 @@
 # WBSC-like Scoring Creator
-JavaScript-based visualization tool for WBSC scoring system. The app is powered by [Nuxt](https://nuxtjs.org/).
+TypeScript-based visualization tool for WBSC scoring system. The app is powered by [Nuxt](https://nuxtjs.org/).
 
 Project is available at [https://wbsc-scoring.netlify.app/](https://wbsc-scoring.netlify.app/). Refer to [manual](https://wbsc-scoring.netlify.app/help.html) for usage instructions.
 
@@ -66,7 +66,7 @@ they are owned by CI, which runs the tests in a pinned Playwright container for 
 
 Two GitHub Actions workflows manage this:
 
-- **Visual Regression (verify)** – runs automatically on pull requests to `main` (and can be
+- **Visual Regression (verify)** – runs automatically on pull requests to `master` (and can be
   triggered manually). It runs the full suite read-only and never writes back. When any test
   fails, it uploads the `ci-test-report` artifact containing a JUnit report per suite plus the
   current screenshots and a self-contained HTML diff report to inspect.
@@ -90,7 +90,6 @@ files – keep it in sync when upgrading the dependency.
 
 ## TO-DO list (to be implemented in next few releases)
 - More input validations
-- Deeper refactoring after switching to Nuxt 3
 - Bug-fixing and output corrections
 
 ## Limitations (not planned to be implemented soon)
