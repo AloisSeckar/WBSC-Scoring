@@ -6,9 +6,10 @@
   },
   // enable ESlint flat config
   "eslint.useFlatConfig": true,
-  // markdownlint - do NOT treat LICENSE file as markdown
+  // markdownlint file associations
   "files.associations": {
-    "LICENSE": "plaintext"
+    "LICENSE": "plaintext",
+    "README.md": "markdown"
   },
   "chat.tools.terminal.autoApprove": {
     "git status": true,

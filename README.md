@@ -1,4 +1,5 @@
 # WBSC-like Scoring Creator
+
 TypeScript-based visualization tool for WBSC scoring system. The app is powered by [Nuxt](https://nuxtjs.org/).
 
 Project is available at [https://wbsc-scoring.netlify.app/](https://wbsc-scoring.netlify.app/). Refer to [manual](https://wbsc-scoring.netlify.app/help.html) for usage instructions.
@@ -6,12 +7,14 @@ Project is available at [https://wbsc-scoring.netlify.app/](https://wbsc-scoring
 This software is distributed under [UNLICENSE](http://unlicense.org/) (free to use without any terms). Mentions and endorsements appreciated, but not required.
 
 ## Contributors
+
 - [Alois Seckar [CZE]](https://github.com/AloisSeckar) - maintainer
 - [Luca Facchini [ITA]](https://github.com/lucafano04) - Italian translations
 
 Suggestions, bug reports and pull requests are welcome!
 
 ## nuxt-ignis
+
 This project uses [Nuxt Ignis](https://github.com/AloisSeckar/nuxt-ignis) to simplify dependency management.
 
 Following settings are used inside `nuxt.config.ts`:
@@ -44,6 +47,7 @@ export default defineNuxtConfig({
 ```
 
 ## Testing
+
 The test suite is built on [Vitest](https://vitest.dev/) and split into three projects:
 
 - `validations` – pure unit tests for input-validation logic (environment-independent)
@@ -52,13 +56,14 @@ The test suite is built on [Vitest](https://vitest.dev/) and split into three pr
 
 Run everything locally with:
 
-```
+```sh
 pnpm test
 ```
 
 or a single project with `pnpm test-validations`, `pnpm test-actions`, `pnpm test-screenshots`.
 
 ### Visual regression baselines
+
 The `actions` and `screenshots` projects compare rendered PNGs against committed baselines
 (`test/actions/__baseline__/` and `test/screenshots/__baseline__/`). Rendering differs slightly
 between operating systems, so these baselines **cannot be reliably verified on a local machine** –
@@ -89,10 +94,12 @@ The Playwright container image is pinned to the installed `playwright` version i
 files – keep it in sync when upgrading the dependency.
 
 ## TO-DO list (to be implemented in next few releases)
+
 - More input validations
 - Bug-fixing and output corrections
 
 ## Limitations (not planned to be implemented soon)
+
 - It is not possible to specify actions leading to runners appearing on bases (except TIE)
 - It is not possible to specify batting order of the batter and previous runners
 - Actions are limited to up to 3 assists (followed by an out or an error)
