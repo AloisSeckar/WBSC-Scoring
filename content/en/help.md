@@ -7,7 +7,7 @@ There are a few premises to have in mind:
 - The program always renders only ONE PLAY AT ONCE. It may consist of more situations (theoretically up to 10 separate actions), but all of them are meant to happen during the same pitch (or the same time between pitches). You cannot follow the flow of a game.
 - Due to the above runner being placed on base is indicated with a <span style="color: red">red asterisk</span> mark. This is no official scoring abbreviation, it is just to indicate there was SOME play, but we don't cover it and don't care about it. The only exception from this is a potential tiebreaker (TIE) run because this is an arbitrary action.
 - Batting order always starts from 1. Depending on the number of players involved, the output can show players 1-4. It is neither possible to select different initial order, nor skip some players in between.
-        
+
 ## CONTROLS
 
 ### Basics
@@ -84,7 +84,7 @@ For 1st and 2nd base. There is a "Tiebreak" checkbox. If it is checked, runner d
 
 For 1st, 2nd and 3rd base. There is a "No DP" checkbox. If it is checked and selected action resulted into an out, it is not connected with other out(s). This can be used to point out a situation where an error (written or exempted) breaks the natural flow of the double play.
 
-From the "Base" combo-box you pick the base that runner gains with current action. Obviously, the options are adjusted depending on which base we are currently on. If you need a runner to stay on the current base, you don't do it here, but instead you pick "No advance" from the "Action" menu. 
+From the "Base" combo-box you pick the base that runner gains with current action. Obviously, the options are adjusted depending on which base we are currently on. If you need a runner to stay on the current base, you don't do it here, but instead you pick "No advance" from the "Action" menu.
 
 If a play resulting in a safe situation at home plate is selected, combo-box "Run" becomes visible. Then you pick from "ER" _(earned run)_ / "UE" _(unearned run)_ / "TU" _(team unearned run)_ options. This feature is here mainly to show differences between each variant. There are some basic validations, but during the game it depends on a broader context of previous plays, while here we always score just one separate action. "Run" is also possible for the batter, but only for "Hit - Home run" plays.
 

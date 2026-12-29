@@ -11,8 +11,9 @@ Tento program se stále vyvíjí. Navštivte [sekci "TODO"](/project#todo) v př
 Toto je open-source program distribuovaný pomocí [UNLICENSE](https://unlicense.org/), který lze najít [ZDE](https://github.com/AloisSeckar/WBSC-Scoring). Jakákoliv pomoc s dalším vývojem je vítaná, ale můžete také prostě vzít zdrojový kód a udělat s ním, co chcete.
 
 <a id="done"></a>
- 
+
 ## HOTOVO
+
 **co zde už můžete najít**
 
 <ul class="list-disc">
@@ -22,6 +23,7 @@ Toto je open-source program distribuovaný pomocí [UNLICENSE](https://unlicense
 <a id="todo"></a>
 
 ## Seznam TO-DO
+
 **snad bude implementováno v následujících verzích**
 
 <ul class="list-disc">
@@ -31,6 +33,7 @@ Toto je open-source program distribuovaný pomocí [UNLICENSE](https://unlicense
 <a id="limitations"></a>
 
 ## Omezení
+
 **neplánuje se v dohledné době implementovat**
 
 Existuje několik oblastí systému zápisu WBSC, které tento program momentálně nepokrývá. Mohou být zahrnuty v některých budoucích verzích, ale nic neslibujeme.
@@ -42,4 +45,5 @@ Existuje několik oblastí systému zápisu WBSC, které tento program momentál
 <a id="history"></a>
 
 ## Historie
+
 Viz [CHANGELOG](https://github.com/AloisSeckar/WBSC-Scoring/blob/master/CHANGELOG.md)

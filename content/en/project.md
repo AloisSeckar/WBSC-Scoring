@@ -11,8 +11,9 @@ This program is still evolving. Visit the ["TODO" section](/project#todo) in Pro
 This is an open-source project distributed under [UNLICENSE](https://unlicense.org/), that can be found [HERE](https://github.com/AloisSeckar/WBSC-Scoring). Any help with further development would be appreciated, but you can as well take the source code and do whatever you want with it yourself.
 
 <a id="done"></a>
- 
+
 ## DONE
+
 **what you can find here**
 
 <ul class="list-disc">
@@ -22,16 +23,17 @@ This is an open-source project distributed under [UNLICENSE](https://unlicense.o
 <a id="todo"></a>
 
 ## TO-DO list
+
 **hopefully will be implemented in next few releases**
 
 <ul class="list-disc">
 <li>Reorganizing actions library for greater clarity</li><li>Translations to other languages</li><li>Info pages with scoresheet description and ways of marking substitutions</li><li>More input validations</li><li>Output corrections and fixes where necessary</li>
 </ul>
 
-
 <a id="limitations"></a>
 
 ## Limitations
+
 **not planned to be implemented soon**
 
 There are several features of WBSC scoring system that are currently not covered by this program. They may be included in some future releases, but no promises.
@@ -43,4 +45,5 @@ There are several features of WBSC scoring system that are currently not covered
 <a id="history"></a>
 
 ## History
+
 See [CHANGELOG](https://github.com/AloisSeckar/WBSC-Scoring/blob/master/CHANGELOG.md)

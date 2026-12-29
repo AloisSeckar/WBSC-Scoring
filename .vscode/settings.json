@@ -9,6 +9,7 @@
   // markdownlint file associations
   "files.associations": {
     "LICENSE": "plaintext",
+    "UNLICENSE": "plaintext",
     "README.md": "markdown"
   },
   "chat.tools.terminal.autoApprove": {

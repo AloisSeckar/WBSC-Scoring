@@ -100,7 +100,6 @@ Se necessario, possono essere concatenate più situazioni con l'azione iniziale.
 <article-image src="12-plus-action.png" alt="" :height="40" />
 </div>
 
-
 Il pulsante è attivo solamente se l'azione selezionata termina con un "salvo". La casella con i nuovi parametri verrà visualizzata direttamente sotto:
 
 <div>

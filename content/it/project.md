@@ -11,28 +11,29 @@ Questo programma è ancora in evoluzione. Visita la sezione ["TODO"](/project#to
 Il progetto è rilasciato sotto la licenza [UNLICENSE](https://unlicense.org/) e il codice sorgente può essere trovato [QUI](https://github.com/AloisSeckar/WBSC-Scoring). Qualsiasi aiuto per lo sviluppo futuro sarebbe apprezzato, ma puoi anche prendere il codice sorgente e fare ciò che vuoi con esso.
 
 <a id="done"></a>
- 
+
 ## DISPONIBILE
+
 **(cosa puoi già trovare qui)**
 
 <ul class="list-disc">
 <li>Editor per le azioni in grado di inserire la maggior parte delle situazioni esistenti secondo l'ultimo manuale WBSC</li><li>Scarica le immagini di output come PNG</li><li>Esporta/Importa azioni in formato JSON</li><li>Libreria azioni con più di 200 giocate predefinite</li><li>Manuale utente</li><li>Traduzione in inglese, ceco e italiano</li>
 </ul>
 
-
 <a id="todo"></a>  
 
 ## LISTA TODO (da fare)
+
 **(quello che verrà implementato nelle prossime versioni)**
 
 <ul class="list-disc">
 <li>Riconoscimento delle azioni presenti nella libreria per maggiore chiarezza</li><li>Traduzioni in altre lingue</li><li>Pagine informative con descrizione del punteggio e modi per segnare le sostituzioni</li><li>Ulteriori validazioni degli input</li><li>Correzioni e miglioramenti dell'output dove necessario</li>
 </ul>
 
-
-<a id="limitations"></a>   
+<a id="limitations"></a>
 
 ## Limitazioni
+
 **(non pianificato per il prossimo futuro)**
 
 Ci sono diverse situazioni del sistema di scoring WBSC che attualmente non sono coperte da questo programma. Potrebbero essere incluse in alcune versioni future, ma non ci sono promesse.
@@ -43,5 +44,6 @@ Ci sono diverse situazioni del sistema di scoring WBSC che attualmente non sono 
 
 <a id="history"></a>
 
- ## Storia
+## Storia
+
 Vedi [CHANGELOG](https://github.com/AloisSeckar/WBSC-Scoring/blob/master/CHANGELOG.md)
