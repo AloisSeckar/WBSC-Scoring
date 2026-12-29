@@ -3,6 +3,12 @@
 /* Final rendering based on user's input   */
 /* *************************************** */
 
+// #318 - identify the drawing step even when the caller ignores the error.
+function reportMissingContext(step: string) {
+  log.error(`Cannot render ${step}: canvas context is missing.`)
+  createError(useT('editor.error.invalidCanvas'))
+}
+
 // rendering the output
 //   battingOrder - number displayed at the left side (1-4)
 //   clear - true, if previous content should be ereased
@@ -108,7 +114,7 @@ export function drawBackground(battingOrder: number) {
     ctx.lineTo(w1 - h3 + hOffset, h2 + vOffset)
     ctx.stroke()
   } else {
-    createError(useT('editor.error.invalidCanvas'))
+    reportMissingContext('background')
   }
 }
 
@@ -146,7 +152,7 @@ function drawOutCircle(base: number) {
     }
     ctx.stroke()
   } else {
-    createError(useT('editor.error.invalidCanvas'))
+    reportMissingContext('out circle')
   }
 }
 
@@ -176,7 +182,7 @@ function drawAdvanceLine(base: WBSCBase) {
     }
     ctx.stroke()
   } else {
-    createError(useT('editor.error.invalidCanvas'))
+    reportMissingContext('advance line')
   }
 }
 
@@ -184,6 +190,7 @@ function drawAdvanceLine(base: WBSCBase) {
 // to join two or more consecutive actions
 function drawConnector(base1: number, base2: number) {
   if (base1 < 1 || base1 > 3 || base2 < 1 || base2 > 4 || base1 >= base2) {
+    log.error(`Cannot draw connector: invalid base sequence ${base1} to ${base2}.`)
     useEvalStore().setError(useT('editor.error.invalidAction'))
   } else {
     const ctx = useCanvasStore().ctx
@@ -226,7 +233,7 @@ function drawConnector(base1: number, base2: number) {
       }
       ctx.stroke()
     } else {
-      createError(useT('editor.error.invalidCanvas'))
+      reportMissingContext('connector')
     }
   }
 }
@@ -269,7 +276,7 @@ function drawHitSymbol(base: number) {
     }
     ctx.stroke()
   } else {
-    createError(useT('editor.error.invalidCanvas'))
+    reportMissingContext('hit symbol')
   }
 }
 
@@ -626,7 +633,6 @@ function writeSituation(action: WBSCAction) {
               row2font = FONT_BASE_SMALL
             }
             // special case - POACS
-            console.log(text1)
             if (text1 === 'POACS') {
               row1offset = 4
               row2font = FONT_BASE_SMALL
@@ -740,7 +746,7 @@ function writeSituation(action: WBSCAction) {
       writeBatterIndicator(base)
     }
   } else {
-    createError(useT('editor.error.invalidCanvas'))
+    reportMissingContext('situation')
   }
 }
 
@@ -821,7 +827,7 @@ function writeBatterIndicator(base: number) {
     ctx.lineTo(coords[3]?.x || 0, coords[3]?.y || 0)
     ctx.stroke()
   } else {
-    createError(useT('editor.error.invalidCanvas'))
+    reportMissingContext('batter indicator')
   }
 }
 
@@ -912,7 +918,7 @@ export function connectOutsIfNeeded() {
           ctx.lineTo(endX, endY)
           ctx.stroke()
         } else {
-          createError(useT('editor.error.invalidCanvas'))
+          reportMissingContext('out connections')
         }
       }
     }
@@ -1091,7 +1097,7 @@ function drawArrow(fromx: number, fromy: number, tox: number, toy: number, width
       toy - headlen * Math.sin(angle - Math.PI / 7))
     ctx.stroke()
   } else {
-    createError(useT('editor.error.invalidCanvas'))
+    reportMissingContext('arrow')
   }
 }
 
@@ -1105,7 +1111,7 @@ function drawExtraErrorAdvanceIfNeeded(origBase: number, targetBase: number, two
       ctx.lineWidth = 5
       ctx.strokeStyle = 'black'
     } else {
-      createError(useT('editor.error.invalidCanvas'))
+      reportMissingContext('extra advance')
     }
 
     switch (origBase) {
@@ -1155,7 +1161,7 @@ function drawExtraErrorAdvanceTo2B(endsAt2B: boolean, twoLineText: boolean) {
       ctx.stroke()
     }
   } else {
-    createError(useT('editor.error.invalidCanvas'))
+    reportMissingContext('advance to second base')
   }
 }
 
@@ -1183,7 +1189,7 @@ function drawExtraErrorAdvanceTo3B(startsAt2B: boolean, endsAt3B: boolean) {
       ctx.stroke()
     }
   } else {
-    createError(useT('editor.error.invalidCanvas'))
+    reportMissingContext('advance to third base')
   }
 }
 
@@ -1204,7 +1210,7 @@ function drawExtraErrorAdvanceToHP(startsAt3B: boolean) {
 
     drawArrow(gap + hOffset, h2 + length + vOffset, gap + hOffset, h2 + length + vOffset + 20, 5)
   } else {
-    createError(useT('editor.error.invalidCanvas'))
+    reportMissingContext('advance to home plate')
   }
 }
 
