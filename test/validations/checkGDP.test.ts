@@ -24,13 +24,46 @@ const r1Output = createMockAction({
   group: 'input-r1',
   specAction: 'GO',
   base: 2,
+  targetBase: 2,
   out: true,
 })
 const r2Output = createMockAction({
   group: 'input-r2',
   specAction: 'GO',
   base: 3,
+  targetBase: 3,
   out: true,
+})
+
+const bGroundOut = createMockAction({
+  group: 'input-b',
+  specAction: 'GO',
+  text1: '43',
+  out: true,
+})
+
+test.each([
+  ['GO', 'GDP'],
+  ['GOB', 'GDPB'],
+])('validation should require a double play for %s with a force out', (specAction, play) => {
+  const batter = { ...bGroundOut, specAction }
+  expect(checkGDP([r1Output, batter])).toBe(useT('editor.validation.requireGDP').replace('%play%', play))
+})
+
+test('validation should require GDP for a force out at third with first and second occupied', () => {
+  const advance = { ...r1Output, specAction: 'ADV', out: false }
+  expect(checkGDP([r2Output, advance, bGroundOut])).toBe(useT('editor.validation.requireGDP').replace('%play%', 'GDP'))
+})
+
+test('validation should not require GDP for a tag out or an interrupted play', () => {
+  expect(checkGDP([bGroundOut])).toBe('')
+  expect(checkGDP([{ ...r1Output, specAction: 'GOT' }, bGroundOut])).toBe('')
+  expect(checkGDP([{ ...r1Output, nodp: true }, bGroundOut])).toBe('')
+})
+
+test('validation should not suggest GDP for an impossible force out or a fly out', () => {
+  expect(checkGDP([r2Output, bGroundOut])).toBe('')
+  expect(checkGDP([r1Output, { ...bGroundOut, specAction: 'F' }])).toBe('')
 })
 
 test('validation should fail - GDP action with no runner out', () => {
