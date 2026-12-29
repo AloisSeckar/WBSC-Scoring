@@ -441,7 +441,10 @@ export function checkFC(actions: WBSCAction[]) {
 }
 
 /**
- * Check that the batter's double play matches the runners' outs or decisive errors.
+ * A valid runner force out requires GDP instead of GO, or GDPB instead of GOB,
+ * unless the scorer marked that runner's out as "No DP".
+ * GDP, GDPB and GDPE require at least one runner out or decisive error.
+ * GDPO requires at least two such plays.
  * @param actions Evaluated actions for the play.
  * @returns A validation message or an empty string for a valid play.
  */
