@@ -6,7 +6,8 @@
 // triggered when user hits 'generate action'
 // get current inputs, process them and display the output
 export function processAction() {
-  log.info('Getting input')
+  // #318 - keep routine scoring steps at debug level.
+  log.debug('Getting input')
 
   const inputStore = useInputStore()
 
@@ -29,6 +30,7 @@ export function processAction() {
       // extra validation required (see #112)
       const extraValidation = checkBInput(b1Input.specAction, bInput?.specAction || '')
       if (extraValidation !== '') {
+        log.warn('Batter advance validation failed:', extraValidation)
         useEvalStore().setError(extraValidation)
         return
       }
@@ -41,7 +43,7 @@ export function processAction() {
     }
   }
 
-  log.info('Evaluating output')
+  log.debug('Evaluating output')
 
   useEvalStore().outs = []
   useEvalStore().concurrentPlays = []
@@ -105,11 +107,11 @@ export function processAction() {
   ]
   const playersInvolved = inputsVisible.filter(Boolean).length
 
-  log.info('Validating data')
+  log.debug('Validating data')
 
   const validation = checkUserInput(actions)
   if (validation === '') {
-    log.info('Rendering output')
+    log.debug('Rendering output')
 
     useCanvasStore().vOffset = 0
 
@@ -145,9 +147,9 @@ export function processAction() {
     connectOutsIfNeeded()
     removeDuplicateConnectors()
     connectConcurrentPlaysIfNeeded()
-    log.info('Output rendered')
+    log.debug('Output rendered')
   } else {
-    log.info('Invalid user input')
+    log.warn('Action validation failed:', validation)
     useEvalStore().setError(validation)
   }
 }
@@ -392,7 +394,6 @@ function connectSpecialCases(actions: WBSCAction[]) {
   if (isFlyout) {
     useEvalStore().pushConcurrentPlayIfNotAdded(bOutput!)
     actions.forEach((action) => {
-      console.log(action)
       if (['eF', 'eT'].includes(action.specAction)) {
         useEvalStore().pushConcurrentPlayIfNotAdded(action)
       }

@@ -36,31 +36,54 @@ export async function importInputFromJSON() {
   if (file) {
     const reader = new FileReader()
     reader.onload = async (event) => {
-      await processFile(event.target?.result)
+      await processFile(event.target?.result, 'local file')
+    }
+    reader.onerror = () => {
+      log.error('Cannot read the local action file.', reader.error?.name)
     }
     reader.readAsText(file)
   }
-  // TODO we may want to log errors...
 }
 
 export async function importInputFromLib(fileName: string) {
-  fetch('/json/' + fileName + '.json')
-    .then(response => response.json())
-    .then(async (fileData) => {
-      await processFile(JSON.stringify(fileData))
-    })
-    // TODO we may want to log errors...
+  let data: string
+  try {
+    const response = await fetch('/json/' + fileName + '.json')
+    if (!response.ok) {
+      log.error(`Cannot load library action: HTTP ${response.status}.`)
+      return
+    }
+    data = await response.text()
+  } catch {
+    log.error('Cannot fetch or read the library action.')
+    return
+  }
+  await processFile(data, 'library')
 }
 
-async function processFile(fileData: string | ArrayBuffer | null | undefined) {
-  if (fileData) {
+async function processFile(fileData: string | ArrayBuffer | null | undefined, source: 'local file' | 'library') {
+  // #318 - JSON parser errors can contain parts of the imported file.
+  let jsonData: WBSCActionJson[]
+  try {
+    jsonData = JSON.parse(fileData?.toString() ?? '')
+  } catch {
+    log.warn(`Cannot import actions from ${source}: invalid JSON.`)
+    return
+  }
+  if (!Array.isArray(jsonData)) {
+    log.warn(`Cannot import actions from ${source}: expected an array.`)
+    return
+  }
+
+  try {
     clearInputs()
     useInputStore().inputB.visible = false
-    const jsonData: WBSCActionJson[] = JSON.parse(fileData.toString())
     for (const input of jsonData) {
       await setInputFromJSON(input)
     }
     processAction()
+  } catch {
+    log.error(`Failed to apply or render actions from ${source}.`)
   }
 }
 

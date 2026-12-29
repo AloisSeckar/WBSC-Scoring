@@ -84,6 +84,7 @@ function extendDownloadButton() {
       downloadButton.href = canvas.toDataURL()
       downloadButton.download = 'wbsc-scoring.png'
     } else {
+      log.error('Cannot download the scoring image: canvas is missing.')
       useEvalStore().setError(useT('editor.error.invalidCanvas'))
     }
   }, false)
