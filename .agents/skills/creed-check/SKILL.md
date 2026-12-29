@@ -35,7 +35,7 @@ Whenever one or more `TODO` comments are encountered in any file read or verifie
 
 ## 0. Preparation
 
-If and only if `.creed/.meta` in `project root` has `check: never` (typically the first run after `agentcreed setup`), skip the `git status` and `git pull --ff-only` check required by `creed-dev` and continue right away. On all other runs, follow `creed-dev` and stop if the worktree is dirty.
+If and only if `.creed/.meta` in `project root` has `check: never` (typically the first run after `agentcreed setup`), skip the `git status` and `git pull --ff-only` check required by `creed-dev` and continue right away. On all other runs, follow the session-start check in `creed-dev`.
 
 ## 1. Gathering information
 

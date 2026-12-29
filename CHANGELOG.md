@@ -124,7 +124,7 @@ This file keeps track of changes, updates and fixes in "WBSC-like Scoring" proje
 - Language selection should be remembered in browser
 - Validations - GitHub issues #119, #120
 - Bug-fixes - GitHub issues #115, #116, #131
-- Refactoring - GitHub issues  #74, #76
+- Refactoring - GitHub issues #74, #76
 
 ## Version 0.13 (2023-07-28)
 - Actions library - SB/CS situations

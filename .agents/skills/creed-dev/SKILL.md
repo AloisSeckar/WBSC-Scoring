@@ -23,7 +23,7 @@ description: 'Always-to-be-used collection of best practices for software analys
 - Assume Git is used; suggest using it if not yet established in the project.
 - If no other branching and commit rules are established, follow trunk-based development model with commits directly to the main branch.
 - If not stated otherwise, use **Conventional Commits** for commit messages (`feat:`, `fix:`, `refactor:`, `chore:`, `test:`, `docs:`, etc.).
-- Before starting each task, check `git status`. If the worktree is clean, run `git pull --ff-only`. If there are uncommitted changes or the pull fails, stop and inform the user. Wait for the user to resolve it or explicitly confirm proceeding for this task only.
+- At the start of each new session, before starting work, check `git status`. If the worktree is clean, run `git pull --ff-only`. If there are uncommitted changes or the pull fails, stop and inform the user. Wait for the user to resolve it or explicitly confirm proceeding for this task only. Do not repeat this check for subsequent tasks in the same session.
 - Before committing any work, run `git pull --ff-only` to avoid extra merge commits. If pull fails due to conflicts, use `git stash` to save local changes, pull the remote state, and then re-apply the stashed changes with `git stash pop`. If stashing fails due to conflicts, stop and inform the user.
 
 ## Development
@@ -62,8 +62,9 @@ description: 'Always-to-be-used collection of best practices for software analys
 
 ## Troubleshooting
 
-- Do not re-run a build or test just to find out why it failed. Run it again only after a change that addresses the reported cause. If the same failure repeats after two fix attempts, or the output does not explain the cause, stop and report to the user with the error details and what has been tried.
+- Do not re-run a build or test just to find out why it failed. Run it again only after a change that addresses the reported cause. If the same failure repeats after three fix attempts, or the output does not explain the cause, stop and report to the user with the error details and what has been tried.
 - When a non-obvious error likely originates in a third-party open-source dependency, search the error message in the upstream project's issue tracker (e.g. GitHub) instead of guessing, if search tools are available.
 - Focus on fixing the root cause rather than just treating or masking the symptoms.
+- If three concurrent attempts to solve an issue fail, stop, explain what have been tried so far and what problems still prevail.
 
 <!-- ↑↑↑ agentcreed ↑↑↑ -->
