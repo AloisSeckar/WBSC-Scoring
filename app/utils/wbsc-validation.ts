@@ -440,9 +440,27 @@ export function checkFC(actions: WBSCAction[]) {
   return validation
 }
 
-// if GDP / GDPB / GDPO / GDPE is selected for batter
-// there has to be at least 1 (2 for GDPO) correspondig out/decessive error situatuon for runners
+/**
+ * A valid runner force out requires GDP instead of GO, or GDPB instead of GOB,
+ * unless the scorer marked that runner's out as "No DP".
+ * GDP, GDPB and GDPE require at least one runner out or decisive error.
+ * GDPO requires at least two such plays.
+ * @param actions Evaluated actions for the play.
+ * @returns A validation message or an empty string for a valid play.
+ */
 export function checkGDP(actions: WBSCAction[]) {
+  // #101 - Suggest GDP only for a valid force out on the same play.
+  const batter = actions.find(action => action.group === inputB)
+  if (batter && (batter.specAction === 'GO' || batter.specAction === 'GOB')) {
+    const forceOut = actions.some(action =>
+      firstRunnerActions.includes(action.group) && action.specAction === 'GO' && !action.nodp,
+    )
+    if (forceOut && !checkFO(actions)) {
+      const play = batter.specAction === 'GOB' ? 'GDPB' : 'GDP'
+      return useT('editor.validation.requireGDP').replace('%play%', play)
+    }
+  }
+
   let validation = ''
 
   let gdpSelected = false
