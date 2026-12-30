@@ -235,7 +235,7 @@
             "invalidOPlay" : "Player who decides throwing to a different runner during 'FC - occupied' must be the same as in the corresponding play.",
             "missingFCPlay" : "FC is selected, but corresponding runner advance is missing.",
             "missingPBPlay" : "If strikeout with FC is selected, there must be a passed ball credited to a runner.",
-            "requireGDP" : "When a runner is forced out on the same ground ball, select '%play%' for the batter.",
+            "requireGDP" : "When a runner is forced out on the same ground ball, select 'GDP' for the batter.",
             "missingGDPPlay" : "GDP is selected, but corresponding out/decisive error is missing.",
             "missingGDPOPlay" : "GDP - occupied is selected, but corresponding out/decisive error plays are missing.",
             "missingSHPlay" : "SH is selected, but no runner advanced by the batter.",

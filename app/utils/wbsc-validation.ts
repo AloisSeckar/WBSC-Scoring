@@ -449,6 +449,8 @@ export function checkFC(actions: WBSCAction[]) {
  * @returns A validation message or an empty string for a valid play.
  */
 export function checkGDP(actions: WBSCAction[]) {
+  let validation = ''
+
   // #101 - Suggest GDP only for a valid force out on the same play.
   const batter = actions.find(action => action.group === inputB)
   if (batter && (batter.specAction === 'GO' || batter.specAction === 'GOB')) {
@@ -456,12 +458,9 @@ export function checkGDP(actions: WBSCAction[]) {
       firstRunnerActions.includes(action.group) && action.specAction === 'GO' && !action.nodp,
     )
     if (forceOut && !checkFO(actions)) {
-      const play = batter.specAction === 'GOB' ? 'GDPB' : 'GDP'
-      return useT('editor.validation.requireGDP').replace('%play%', play)
+      validation = attachValidation(validation, useT('editor.validation.requireGDP'))
     }
   }
-
-  let validation = ''
 
   let gdpSelected = false
   let gdpoSelected = false

@@ -235,7 +235,7 @@
             "invalidOPlay" : "Il giocatore che decide di lanciare a un corridore diverso durante 'FC - occupata' deve essere lo stesso della giocata corrispondente.",
             "missingFCPlay" : "FC è selezionato ma il corrispettivo avanzamento è mancante.",
             "missingPBPlay" : "Se strikeout con FC è selezionato, ci deve essere una palla mancata assegnata ad un corridore.",
-            "requireGDP" : "Se sulla stessa battuta a terra un corridore è eliminato per gioco forzato, seleziona '%play%' per il battitore.",
+            "requireGDP" : "Se sulla stessa battuta a terra un corridore è eliminato per gioco forzato, seleziona 'GDP' per il battitore.",
             "missingGDPPlay" : "GDP è selezionato, ma il corrispondente out/errore decisivo è mancante.",
             "missingGDPOPlay" : "GDP - occupata è selezionata, ma il corrispondente out/errore decisivo è mancante.",
             "missingSHPlay" : "SH è selezionato, ma nessun corridore è avanzato sulla battuta.",

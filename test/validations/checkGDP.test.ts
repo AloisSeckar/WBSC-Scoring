@@ -45,14 +45,14 @@ const bGroundOut = createMockAction({
 test.each([
   ['GO', 'GDP'],
   ['GOB', 'GDPB'],
-])('validation should require a double play for %s with a force out', (specAction, play) => {
+])('validation should require a double play for %s with a force out', (specAction, _play) => {
   const batter = { ...bGroundOut, specAction }
-  expect(checkGDP([r1Output, batter])).toBe(useT('editor.validation.requireGDP').replace('%play%', play))
+  expect(checkGDP([r1Output, batter])).toBe(useT('editor.validation.requireGDP'))
 })
 
 test('validation should require GDP for a force out at third with first and second occupied', () => {
   const advance = { ...r1Output, specAction: 'ADV', out: false }
-  expect(checkGDP([r2Output, advance, bGroundOut])).toBe(useT('editor.validation.requireGDP').replace('%play%', 'GDP'))
+  expect(checkGDP([r2Output, advance, bGroundOut])).toBe(useT('editor.validation.requireGDP'))
 })
 
 test('validation should not require GDP for a tag out or an interrupted play', () => {
