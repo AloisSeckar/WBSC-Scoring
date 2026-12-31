@@ -127,7 +127,7 @@ export function renderBatterSpecificActionOptions(baseAction: string): GUIOption
       options.push({ group: bOut, value: 'GO', label: useT('editor.action.groundOut.GO') })
       options.push({ group: bOut, value: 'GOB', label: useT('editor.action.groundOut.GOB') })
       options.push({ group: bOut, value: 'GDP', label: useT('editor.action.groundOut.GDP') })
-      options.push({ group: bSafe, value: 'GDPB', label: useT('editor.action.groundOut.GDPB') })
+      options.push({ group: bOut, value: 'GDPB', label: useT('editor.action.groundOut.GDPB') })
       options.push({ group: bSafe, value: 'GDPO', label: useT('editor.action.groundOut.GDPO') })
       options.push({ group: bSafe, value: 'GDPE', label: useT('editor.action.groundOut.GDPE') })
       break
@@ -293,6 +293,18 @@ export function renderRunnerSpecificActionOptions(baseAction: string, inputGroup
       break
   }
   return options
+}
+
+export function groupGUIOptions(options: GUIOption[]): Map<string, GUIOption[]> {
+  const groups = new Map<string, GUIOption[]>()
+  for (const option of options) {
+    const key = option.group ?? ''
+    if (!groups.has(key)) {
+      groups.set(key, [])
+    }
+    groups.get(key)!.push(option)
+  }
+  return groups
 }
 
 export function getExtra1Group(inputGroup: string) {

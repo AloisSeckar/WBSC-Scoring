@@ -41,9 +41,13 @@
       <select
         :id="group + inputSpecAction" v-model="model.specAction"
         class="bg-white" :disabled="specActionDisabled">
-        <option v-for="opt in specActionOptions" :key="opt.value" :value="opt.value" :selected="opt.selected">
-          {{ opt.label }}
-        </option>
+        <optgroup
+          v-for="[groupLabel, options] in specActionGroups" :key="groupLabel"
+          :label="groupLabel">
+          <option v-for="opt in options" :key="opt.value" :value="opt.value" :selected="opt.selected">
+            {{ opt.label }}
+          </option>
+        </optgroup>
       </select>
     </div>
     <div :id="group + inputPosition">
@@ -114,6 +118,7 @@ const baseActionOptions: Ref<GUIOption[]> = ref([])
 reloadBaseActions()
 
 const specActionOptions: Ref<GUIOption[]> = ref([])
+const specActionGroups = computed(() => groupGUIOptions(specActionOptions.value))
 const specActionDisabled = ref(true)
 
 const pos1Type: Ref<PositionType> = ref('player-locations')
