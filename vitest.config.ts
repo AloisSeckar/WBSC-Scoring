@@ -10,7 +10,20 @@ const perProjectConfig = args.includes('--project')
 const validations = !perProjectConfig || args.includes('validations')
 const actions = !perProjectConfig || args.includes('actions')
 const screenshots = !perProjectConfig || args.includes('screenshots')
-const suite = actions ? 'actions' : screenshots ? 'screenshots' : 'validations'
+const xtra = !perProjectConfig || args.includes('xtra')
+const suite = actions ? 'actions' : screenshots ? 'screenshots' : xtra ? 'xtra' : 'validations'
+
+// extra unit/component tests that don't fit into the other categories
+if (xtra) {
+  projects.push(await defineVitestProject({
+    extends: true,
+    test: {
+      name: 'xtra',
+      include: ['test/xtra/**/*.{test,spec}.ts'],
+      environment: 'nuxt',
+    },
+  }))
+}
 
 // tests of input-validation functions
 // currently require Nuxt env due to reliance on Nuxt composables

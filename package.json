@@ -13,10 +13,11 @@
     "build": "nuxt build",
     "generate": "nuxt generate",
     "start": "node .output/server/index.mjs",
-    "test": "pnpm test-validations && pnpm test-actions && pnpm test-screenshots",
+    "test": "pnpm test-xtra && pnpm test-validations && pnpm test-actions && pnpm test-screenshots",
     "test-actions": "vitest run --project actions",
     "test-screenshots": "vitest run --project screenshots",
     "test-validations": "vitest run --project validations",
+    "test-xtra": "vitest run --project xtra",
     "test-update": "vitest run --project actions -u && vitest run --project screenshots -u"
   },
   "devDependencies": {

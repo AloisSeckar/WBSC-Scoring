@@ -48,9 +48,10 @@ export default defineNuxtConfig({
 
 ## Testing
 
-The test suite is built on [Vitest](https://vitest.dev/) and split into three projects:
+The test suite is built on [Vitest](https://vitest.dev/) and split into four projects:
 
-- `validations` – pure unit tests for input-validation logic (environment-independent)
+- `xtra` - various unit/component tests that does not belong to other three categories
+- `validations` – pure unit tests for input-validation logic
 - `actions` – visual regression: renders every action from the library and compares the canvas against a stored baseline
 - `screenshots` – visual regression: compares whole pages against stored baselines in several viewports
 
@@ -60,7 +61,9 @@ Run everything locally with:
 pnpm test
 ```
 
-or a single project with `pnpm test-validations`, `pnpm test-actions`, `pnpm test-screenshots`.
+or a single project with `pnpm test-<suite>`.
+
+Type-check the `xtra` tests separately with `pnpm exec vue-tsc --noEmit --project test/xtra/tsconfig.json`.
 
 ### Visual regression baselines
 

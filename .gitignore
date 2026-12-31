@@ -17,7 +17,5 @@ _ignis-config.json
 _nuxt-config.json
 
 # tests
-/test/__reports__
-/test/actions/__current__/
-/test/screenshots/__current__/
-/test/validations/__current__/
+__reports__
+__current__
